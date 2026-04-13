@@ -36,7 +36,7 @@ if (import.meta.env.DEV) {
 // Create axios instance
 const apiClient = axios.create({
   baseURL: API_BASE_URL,
-  timeout: 10000,
+  timeout: 30000, // 30s timeout (tunnel network can be slower)
 });
 
 // Add token to request headers

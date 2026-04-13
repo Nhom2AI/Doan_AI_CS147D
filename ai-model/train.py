@@ -74,8 +74,7 @@ class FeedbackClassifier:
         print("  - Training Logistic Regression...")
         self.model_category = LogisticRegression(
             max_iter=200,
-            random_state=42,
-            multi_class='multinomial'
+            class_weight='balanced'
         )
         self.model_category.fit(X_train_tfidf, y_train)
         
@@ -111,7 +110,8 @@ class FeedbackClassifier:
             kernel='rbf',
             C=1.0,
             probability=True,
-            random_state=42
+            random_state=42,
+            class_weight='balanced'
         )
         self.model_priority.fit(X_train_tfidf, y_train)
         
@@ -161,7 +161,10 @@ class FeedbackClassifier:
         # Split data
         print("\n[Data Split] 80% train, 20% test...")
         X_train, X_test, y_cat_train, y_cat_test, y_pri_train, y_pri_test = train_test_split(
-            X, y_cat, y_pri, test_size=0.2, random_state=42
+            X, y_cat, y_pri,
+            test_size=0.2,
+            random_state=42,
+            stratify=y_cat
         )
         
         print(f"  Train samples: {len(X_train)}")

@@ -171,6 +171,24 @@ const ManagerDashboard = () => {
               <div className="bg-white rounded-lg shadow p-6">
                 <h3 className="text-lg font-bold mb-4">Phản Ánh Theo Mức Độ Ưu Tiên</h3>
                 <Bar data={priorityChartData} />
+                <div className="chuthich-priority-chart">
+                  <div className='model-priority' id='critical-priority'>
+                    <div id='model-critical-priority'></div>
+                    <p className='text-chuthich'>Critical</p>
+                  </div>
+                  <div className='model-priority' id='high-priority'>
+                    <div id='model-high-priority'></div>
+                    <p className='text-chuthich'>Hight</p>
+                  </div>
+                  <div className='model-priority' id='medium-priority'>
+                    <div id='model-medium-priority'></div>
+                    <p className='text-chuthich'>Medium</p>
+                  </div>
+                  <div className='model-priority' id='low-priority'>
+                    <div id='model-low-priority'></div>
+                    <p className='text-chuthich'>Low</p>
+                  </div>
+                </div>
               </div>
             )}
           </div>

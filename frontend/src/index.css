@@ -97,3 +97,39 @@ select:focus {
 .animate-fade-in {
   animation: fadeIn 0.3s ease-in-out;
 }
+
+.chuthich-priority-chart{
+  width: 200px;
+  display: flex;
+  flex-direction: column;
+  justify-self: center;
+  /* align-items: center;
+  justify-content: center; */
+}
+.model-priority{
+  width: 100px;
+  height: auto;
+  display: flex;
+  margin: 10px 0;
+  justify-content: space-around;
+}
+.text-chuthich{
+  width: 30px;
+}
+#model-critical-priority,#model-high-priority,#model-medium-priority,#model-low-priority{
+  width: 20px;
+  height: 10px;
+  align-self: center;
+}
+#model-critical-priority{
+  background-color: #EF4444;
+}
+#model-high-priority{
+  background-color: #F97316;
+}
+#model-medium-priority{
+  background-color: #F59E0B;
+}
+#model-low-priority{
+  background-color: #10B981;
+}

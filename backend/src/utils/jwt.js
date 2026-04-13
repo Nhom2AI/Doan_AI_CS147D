@@ -5,7 +5,7 @@
 const jwt = require('jsonwebtoken');
 require('dotenv').config();
 
-const JWT_SECRET = process.env.JWT_SECRET || 'your_secret_key';
+const JWT_SECRET = process.env.JWT_SECRET || 'school_feedback_secret_123';
 const JWT_EXPIRE = process.env.JWT_EXPIRE || '7d';
 
 /**
