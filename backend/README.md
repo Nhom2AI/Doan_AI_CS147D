@@ -147,7 +147,7 @@ curl http://localhost:5000/health
 
 | Method | Endpoint | Auth | Description |
 |--------|----------|------|-------------|
-| POST | `/api/auth/login` | ❌ | Login with email/password |
+| POST | `/api/auth/login` | ✅ | Login with email/password |
 | GET | `/api/auth/me` | ✅ | Get current user info |
 | POST | `/api/auth/logout` | ✅ | Logout (client-side) |
 

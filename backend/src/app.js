@@ -19,11 +19,47 @@ const PORT = process.env.PORT || 5000;
 // MIDDLEWARE
 // ============================================================
 
-// CORS
-app.use(cors({
-  origin: (process.env.CORS_ORIGIN || 'http://localhost:3000').split(','),
+// CORS Configuration - Support for Dev Tunnels, Local, and Production
+const corsOptions = {
+  // Dynamic origin validation for tunnels
+  origin: function (origin, callback) {
+    // List of allowed origins
+    const allowedOrigins = [
+      'http://localhost:3000',      // Local development
+      'http://localhost:3001',      // Alternative local port
+      'http://localhost:5173',      // Vite default dev port
+      ...(process.env.CORS_ORIGIN ? process.env.CORS_ORIGIN.split(',').map(o => o.trim()) : []),
+    ];
+
+    // Log CORS request for debugging tunnel issues
+    if (process.env.NODE_ENV === 'development') {
+      console.log(`[CORS Request] Origin: ${origin}`);
+    }
+
+    // Allow all tunnel URLs: *.devtunnels.ms
+    if (origin && origin.includes('devtunnels.ms')) {
+      return callback(null, true);
+    }
+
+    // Check if origin is in allowed list
+    if (!origin || allowedOrigins.includes(origin)) {
+      return callback(null, true);
+    }
+
+    // For production, only allow specific origins
+    if (process.env.NODE_ENV === 'production') {
+      return callback(new Error('Not allowed by CORS'));
+    }
+
+    // In development, allow all other origins
+    return callback(null, true);
+  },
   credentials: true,
-}));
+  methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
+  allowedHeaders: ['Content-Type', 'Authorization'],
+};
+
+app.use(cors(corsOptions));
 
 // Body parser
 app.use(express.json());

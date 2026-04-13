@@ -4,8 +4,34 @@
 
 import axios from 'axios';
 
-// Note: Vite uses VITE_ prefix for environment variables
-const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
+// Auto-detect API URL based on browser location
+// - Opens tunnel link → Requests go to same tunnel
+// - Opens localhost → Requests go to localhost
+// - Can override with VITE_API_URL env var
+
+const getAPIBaseURL = () => {
+  // If explicitly set in .env, use that (for production)
+  if (import.meta.env.VITE_API_URL) {
+    return import.meta.env.VITE_API_URL;
+  }
+  
+  // Auto-detect from browser's current URL
+  const protocol = window.location.protocol; // 'http:' or 'https:'
+  const hostname = window.location.hostname; // 'localhost', 'rzr3xpmc.devtunnels.ms', etc
+  const backend_port = 5000; // Backend port (same for all)
+  
+  return `${protocol}//${hostname}:${backend_port}/api`;
+};
+
+const API_BASE_URL = getAPIBaseURL();
+
+// Debug logging for API configuration
+if (import.meta.env.DEV) {
+  console.log('[API] Auto-detected URL from browser');
+  console.log('[API] Browser location:', window.location.href);
+  console.log('[API] Base URL:', API_BASE_URL);
+  console.log('[API] VITE_API_URL override:', import.meta.env.VITE_API_URL || 'not set');
+}
 
 // Create axios instance
 const apiClient = axios.create({
@@ -29,6 +55,17 @@ apiClient.interceptors.request.use(
 apiClient.interceptors.response.use(
   (response) => response,
   (error) => {
+    // Log detailed error info for debugging tunnel issues
+    if (import.meta.env.DEV) {
+      console.error('[API Error]', {
+        status: error.response?.status,
+        statusText: error.response?.statusText,
+        message: error.response?.data?.message || error.message,
+        url: error.config?.url,
+        baseURL: error.config?.baseURL,
+      });
+    }
+
     if (error.response?.status === 401) {
       // Token expired - redirect to login
       localStorage.removeItem('token');

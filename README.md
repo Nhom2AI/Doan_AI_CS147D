@@ -1,6 +1,6 @@
 # 🎓 School Feedback NLP System
 
-**Hệ thống tự động phân loại và ưu tiên xử lý phản ánh học sinh bằng AI/NLP**
+**Hệ thống tự động phân loại và ưu tiên xử lý phản ánh học sinh bằng NLP**
 
 A fullstack web application for automatically classifying and prioritizing student feedback using machine learning.
 
@@ -128,7 +128,7 @@ school-feedback-nlp/
 ## 📦 Prerequisites
 
 - **Node.js** 16 or higher
-- **Python** 3.8 or higher
+- **Python** 3.11 or higher (*Lưu ý: 3.13 không tương thích với đề tài NLP)
 - **MySQL** 8.0 or higher
 - **Git** (optional)
 
@@ -287,6 +287,8 @@ Password: password123
 - 📖 [Backend README](./backend/README.md)
 - 🎨 [Frontend README](./frontend/README.md)
 - 🤖 [AI Module README](./ai-model/README.md)
+- 🌐 [Dev Tunnels Setup Guide](./docs/DEV_TUNNELS_SETUP.md) - Deploy locally to internet
+- 📝 [Dev Tunnels .env Examples](./docs/DEV_TUNNELS_ENV_EXAMPLES.md) - Environment configuration
 
 ---
 
@@ -359,7 +361,7 @@ python app.py
 
 | Method | Endpoint | Auth | Role | Purpose |
 |--------|----------|------|------|---------|
-| POST | /api/auth/login | ❌ | - | User login |
+| POST | /api/auth/login | ✅ | - | User login |
 | GET | /api/auth/me | ✅ | - | Get current user |
 | POST | /api/feedbacks | ✅ | student | Submit feedback |
 | GET | /api/feedbacks | ✅ | both | List feedbacks |
@@ -479,4 +481,3 @@ If you encounter any issues or have questions:
 
 ---
 
-Made with ❤️ by School Feedback NLP Team
