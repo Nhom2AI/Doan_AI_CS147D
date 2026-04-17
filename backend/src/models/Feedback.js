@@ -71,6 +71,10 @@ class Feedback {
       whereClauses.push('f.predicted_priority = ?');
       values.push(filters.priority);
     }
+    if (filters.category) {
+      whereClauses.push('f.predicted_category = ?');
+      values.push(filters.category);
+    }
     if (filters.student_id) {
       whereClauses.push('f.student_id = ?');
       values.push(filters.student_id);

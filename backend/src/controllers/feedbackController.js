@@ -84,6 +84,7 @@ class FeedbackController {
       const filters = {};
       if (req.query.status) filters.status = req.query.status;
       if (req.query.priority) filters.priority = req.query.priority;
+      if (req.query.category) filters.category = req.query.category;
 
       // Student chỉ xem phản ánh của mình
       if (req.user.role === 'student') {

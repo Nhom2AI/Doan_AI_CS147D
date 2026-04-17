@@ -6,6 +6,55 @@ import re
 import unicodedata
 from underthesea import word_tokenize
 
+# Teencode & Abbreviation Dictionary
+TEENCODE_DICT = {
+    'bạn': 'bạn',
+    'bn': 'bạn',
+    'bnnn': 'bạn',
+    'cô': 'cô',
+    'cô gái': 'cô gái',
+    'cty': 'công ty',
+    'đkm': 'được không mà',
+    'dms': 'đầu mặt sáp',
+    'dmx': 'đầu mặt x',
+    'dk': 'được không',
+    'đt': 'điện thoại',
+    'fb': 'facebook',
+    'ff': 'facebook',
+    'hk': 'học kỳ',
+    'kh': 'không',
+    'kh có': 'không có',
+    'k': 'không',
+    'ko': 'không',
+    'khó': 'khó',
+    'lm': 'làm',
+    'lắm': 'lắm',
+    'ms': 'mới',
+    'mình': 'mình',
+    'mk': 'mình',
+    'mn': 'mọn người',
+    'ơi': 'ơi',
+    'pk': 'phòng kỹ',
+    'pt': 'phòng thầy',
+    'quá': 'rất',
+    'qá': 'rất',
+    'sao': 'sao',
+    'scs': 'sư cơm sữa',
+    't': 'tôi',
+    'tại': 'tại',
+    'thách': 'thách',
+    'thích': 'thích',
+    'tk': 'tật kỳ',
+    'tm': 'tạm',
+    'vch': 'vừa chỉnh hành',
+    'vl': 'vô lý',
+    've': 'về',
+    'wc': 'nhà vệ sinh',
+    'wtf': 'gì thế',
+    'yeu': 'yêu',
+    'yêu': 'yêu',
+}
+
 class TextCleaner:
     """
     Lớp để làm sạch và chuẩn hóa text tiếng Việt
@@ -64,10 +113,34 @@ class TextCleaner:
         nfd_form = unicodedata.normalize('NFD', text)
         return ''.join(char for char in nfd_form if unicodedata.category(char) != 'Mn')
 
+    @staticmethod
+    def expand_teencode(text):
+        """
+        Chuyển teencode/viết tắt sang tiếng Việt đúng
+        VD: 'bn' → 'bạn', 'k' → 'không', 'fb' → 'facebook'
+        """
+        words = text.split()
+        expanded_words = []
+        
+        for word in words:
+            # Tìm trong dictionary (case-insensitive)
+            lower_word = word.lower()
+            if lower_word in TEENCODE_DICT:
+                expanded_words.append(TEENCODE_DICT[lower_word])
+            else:
+                expanded_words.append(word)
+        
+        return ' '.join(expanded_words)
+
     @classmethod
     def clean(cls, text):
         """
-        Pipeline làm sạch text hoàn chỉnh
+        Pipeline làm sạch text hoàn chỉnh:
+        1. Xóa emoji
+        2. Xóa ký tự đặc biệt
+        3. Chuẩn hóa khoảng trắng
+        4. Chuyển về chữ thường
+        5. Chuyển teencode sang tiếng Việt đúng (NEW)
         """
         # 1. Xóa emoji
         text = cls.remove_emoji(text)
@@ -80,6 +153,9 @@ class TextCleaner:
         
         # 4. Chuyển về chữ thường
         text = cls.to_lowercase(text)
+        
+        # 5. NEW: Chuyển teencode sang tiếng Việt đúng
+        text = cls.expand_teencode(text)
         
         return text
 

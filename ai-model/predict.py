@@ -42,15 +42,21 @@ class FeedbackPredictor:
             print(f"✗ Error: Models not found. Please run train.py first.")
             raise
 
-    def predict(self, text):
+    def predict(self, text, confidence_threshold=0.5):
         """
         Predict category and priority for a given text
+        
+        Args:
+            text (str): Input feedback text
+            confidence_threshold (float): Threshold for ambiguous detection (default 0.5)
         
         Returns:
             dict: {
                 'category': str,
                 'priority': str,
-                'confidence': float (0-1)
+                'confidence': float (0-1),
+                'is_ambiguous': bool,  # NEW: True if confidence < threshold
+                'details': {...}
             }
         """
         # Preprocess text
@@ -81,15 +87,20 @@ class FeedbackPredictor:
         # Use higher confidence between category and priority
         confidence = max(category_confidence, priority_confidence)
         
+        # NEW: Detect ambiguous labels (low confidence)
+        is_ambiguous = confidence < confidence_threshold
+        
         return {
             'category': category_name,
             'priority': priority_name,
             'confidence': round(confidence, 2),
+            'is_ambiguous': is_ambiguous,  # True if possibly mơ hồ về nhân
             'details': {
                 'category_name': category_name,
                 'category_confidence': round(category_confidence, 2),
                 'priority_name': priority_name,
                 'priority_confidence': round(priority_confidence, 2),
+                'ambiguity_reason': 'Low confidence score' if is_ambiguous else None,
             }
         }
 

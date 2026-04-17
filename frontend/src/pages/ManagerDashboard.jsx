@@ -16,7 +16,7 @@ const ManagerDashboard = () => {
   const [feedbacks, setFeedbacks] = useState([]);
   const [loading, setLoading] = useState(true);
   const [stats, setStats] = useState(null);
-  const [filters, setFilters] = useState({ status: '', priority: '' });
+  const [filters, setFilters] = useState({ status: '', priority: '', category: '' });
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedFeedback, setSelectedFeedback] = useState(null);
   const [updating, setUpdating] = useState(false);
@@ -171,24 +171,6 @@ const ManagerDashboard = () => {
               <div className="bg-white rounded-lg shadow p-6">
                 <h3 className="text-lg font-bold mb-4">Phản Ánh Theo Mức Độ Ưu Tiên</h3>
                 <Bar data={priorityChartData} />
-                <div className="chuthich-priority-chart">
-                  <div className='model-priority' id='critical-priority'>
-                    <div id='model-critical-priority'></div>
-                    <p className='text-chuthich'>Critical</p>
-                  </div>
-                  <div className='model-priority' id='high-priority'>
-                    <div id='model-high-priority'></div>
-                    <p className='text-chuthich'>Hight</p>
-                  </div>
-                  <div className='model-priority' id='medium-priority'>
-                    <div id='model-medium-priority'></div>
-                    <p className='text-chuthich'>Medium</p>
-                  </div>
-                  <div className='model-priority' id='low-priority'>
-                    <div id='model-low-priority'></div>
-                    <p className='text-chuthich'>Low</p>
-                  </div>
-                </div>
               </div>
             )}
           </div>
@@ -216,7 +198,7 @@ const ManagerDashboard = () => {
             </form>
 
             {/* Filters */}
-            <div className="grid grid-cols-2 gap-4">
+            <div className="grid grid-cols-3 gap-4">
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-1">
                   <Filter className="w-4 h-4 inline mr-1" />
@@ -250,6 +232,27 @@ const ManagerDashboard = () => {
                   <option value="medium">Trung bình</option>
                   <option value="high">Cao</option>
                   <option value="critical">Khẩn cấp</option>
+                </select>
+              </div>
+
+              <div>
+                <label className="block text-sm font-medium text-gray-700 mb-1">
+                  <Filter className="w-4 h-4 inline mr-1" />
+                  Loại
+                </label>
+                <select
+                  value={filters.category}
+                  onChange={(e) => setFilters({ ...filters, category: e.target.value })}
+                  className="w-full px-3 py-2 border border-gray-300 rounded-lg"
+                >
+                  <option value="">Tất cả</option>
+                  <option value="Cơ sở vật chất">Cơ sở vật chất</option>
+                  <option value="Giáo dục">Giáo dục</option>
+                  <option value="Nhân viên">Nhân viên</option>
+                  <option value="An toàn">An toàn</option>
+                  <option value="Hành chính">Hành chính</option>
+                  <option value="Bạo lực học đường">Bạo lực học đường</option>
+                  <option value="Khác">Khác</option>
                 </select>
               </div>
             </div>
